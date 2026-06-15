@@ -18,8 +18,12 @@
     gap: 30px;
     padding: 10px 20px 30px 20px;
   }
-  .left-logo { height: 50px; }
-  .menu-icon { height: 150px; }
+  .left-logo {
+    height: 50px;
+  }
+  .menu-icon {
+    height: 150px;
+  }
   .container {
     max-width: 600px;
     margin: 40px auto;
@@ -82,22 +86,23 @@
 <body>
 
 <div class="top-nav">
-  <a href="../"><img src="../images/shuripro_logo.png" class="left-logo"></a>
-  <a href="../"><img src="../images/TOP textlogo.png" class="menu-icon"></a>
-  <a href="../special/"><img src="../images/special textlogo.png" class="menu-icon"></a>
-  <a href="../items/"><img src="../images/item textlogo.png" class="menu-icon"></a>
-  <a href="../enemy/"><img src="../images/enemy textlogo.png" class="menu-icon"></a>
-  <a href="../friendly/"><img src="../images/friendly textlogo.png" class="menu-icon"></a>
+  <a href="../"><img src="../images/shuripro_logo.png" class="left-logo" alt="TOP"></a>
+  <a href="../"><img src="../images/TOP textlogo.png" class="menu-icon" alt="TOP"></a>
+  <a href="../special/"><img src="../images/special textlogo.png" class="menu-icon" alt="特殊コマンド"></a>
+  <a href="../items/"><img src="../images/item textlogo.png" class="menu-icon" alt="アイテムコマンド"></a>
+  <a href="../enemy/"><img src="../images/enemy textlogo.png" class="menu-icon" alt="敵対MOBコマンド"></a>
+  <a href="../friendly/"><img src="../images/friendly textlogo.png" class="menu-icon" alt="友好MOBコマンド"></a>
 </div>
 
 <div class="container">
 <div class="card">
 
   <div class="title-wrap">
-    <img src="../images/friendly textlogo.png" class="title-logo-big">
+    <img src="../images/friendly textlogo.png" class="title-logo-big" alt="友好MOBコマンド">
   </div>
 
   <label>召喚するMOBを選択：</label>
+
   <select id="mobSelect">
     <option value="">選択してください</option>
 
@@ -154,6 +159,7 @@
   <button class="button" onclick="generateFriendly()">コマンドを生成</button>
 
   <pre class="command-output" id="output"></pre>
+
   <button class="copy-btn" onclick="copyCommand()">コピー</button>
 
 </div>
@@ -188,14 +194,9 @@ function copyCommand() {
   const text = document.getElementById("output").textContent;
   if (!text) return;
 
-  const temp = document.createElement("textarea");
-  temp.value = text;
-  document.body.appendChild(temp);
-  temp.select();
-  document.execCommand("copy");
-  document.body.removeChild(temp);
-
-  alert("📋 コマンドをコピーしました！");
+  navigator.clipboard.writeText(text)
+    .then(() => alert("📋 コマンドをコピーしました！"))
+    .catch(() => alert("コピーに失敗しました"));
 }
 </script>
 
