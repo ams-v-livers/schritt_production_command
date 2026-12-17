@@ -37,6 +37,8 @@
 
 <!--  オーバーワールド -->
 <option disabled>―― オーバーワールド ――</option>
+<option value="zombie">ゾンビ</option>
+<option value="frostbite">フロストバイト（26.4+）</option>
 <option value="illusioner">イリュージョナー</option>
 <option value="evoker">エヴォーカー</option>
 <option value="creeper">クリーパー</option>
@@ -59,13 +61,16 @@
 <option value="phantom">ファントム</option>
 <option value="breeze">ブリーズ</option>
 <option value="bogged">ボグド</option>
+<option value="parched">パーチド</option>
 <option value="ravager">ラヴェジャー</option>
+<option value="creaking">クリーキング</option>
 
 <!--  水中 -->
 <option disabled>―― 水中 ――</option>
 <option value="drowned">ドラウンド</option>
 <option value="elder_guardian">エルダーガーディアン</option>
 <option value="guardian">ガーディアン</option>
+<option value="zombie_nautilus">ゾンビオウムガイ</option>
 
 <!--  ネザー -->
 <option disabled>―― ネザー ――</option>
@@ -85,6 +90,12 @@
 <option value="enderman">エンダーマン</option>
 <option value="endermite">エンダーマイト</option>
 <option value="shulker">シュルカー</option>
+
+<!--  ボス / コマンド限定 -->
+<option disabled>―― ボス / 特殊 ――</option>
+<option value="warden">ウォーデン</option>
+<option value="wither">ウィザー</option>
+<option value="giant">ジャイアント（コマンド限定）</option>
 
 
   </select>
@@ -278,6 +289,39 @@ case "dragon":
   cmd = `execute at @p run summon enderman ~ ~2 ~${dist} {CustomName:'{"text":"{nickname}"}',PersistenceRequired:1,CustomNameVisible:1}`;
   break;
 
+
+
+    case "zombie":
+      cmd = `execute at @p run summon zombie ~ ~2 ~${dist} {CustomName:'{"text":"{nickname}"}',PersistenceRequired:1,CustomNameVisible:1}`;
+      break;
+
+    case "frostbite":
+      cmd = `execute at @p run summon frostbite ~ ~2 ~${dist} {CustomName:'{"text":"{nickname}"}',PersistenceRequired:1,CustomNameVisible:1}`;
+      break;
+
+    case "parched":
+      cmd = `execute at @p run summon parched ~ ~2 ~${dist} {CustomName:'{"text":"{nickname}"}',PersistenceRequired:1,CustomNameVisible:1}`;
+      break;
+
+    case "zombie_nautilus":
+      cmd = `execute at @p run summon zombie_nautilus ~ ~2 ~${dist} {CustomName:'{"text":"{nickname}"}',PersistenceRequired:1,CustomNameVisible:1}`;
+      break;
+
+    case "creaking":
+      cmd = `execute at @p run summon creaking ~ ~2 ~${dist} {CustomName:'{"text":"{nickname}"}',PersistenceRequired:1,CustomNameVisible:1}`;
+      break;
+
+    case "warden":
+      cmd = `execute at @p run summon warden ~ ~2 ~${dist} {CustomName:'{"text":"{nickname}"}',PersistenceRequired:1,CustomNameVisible:1}`;
+      break;
+
+    case "wither":
+      cmd = `execute at @p run summon wither ~ ~2 ~${dist} {CustomName:'{"text":"{nickname}"}',PersistenceRequired:1,CustomNameVisible:1}`;
+      break;
+
+    case "giant":
+      cmd = `execute at @p run summon giant ~ ~2 ~${dist} {CustomName:'{"text":"{nickname}"}',PersistenceRequired:1,CustomNameVisible:1}`;
+      break;
 
     default:
       cmd = "MOBを選択してください。";
