@@ -533,3 +533,7 @@ pre.command-output{font-size:16px;min-height:80px;background:#24362b;border-radi
 .home-page .card>:not(a.button){grid-column:1/-1}
 .home-page .card>.info-text{text-align:center;font-size:15px}
 @media(max-width:760px){.top-nav{gap:8px;padding:12px 8px}.left-logo{height:52px}.nav-menu{gap:5px}.nav-label img{width:clamp(58px,17vw,110px)}.container{width:calc(100% - 24px);margin:12px auto}.card{padding:20px}.page-title{font-size:27px}.card>p,label,select,input[type=number],button.button,a.button,.copy-btn{font-size:16px}button.button,a.button,.copy-btn{min-height:48px}}
+
+/* Distance control typography */
+label:has(+ input#distance){font-size:18px;}
+.range-value #distanceLabel{font-size:14px;}
