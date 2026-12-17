@@ -129,18 +129,24 @@ function generateFriendly() {
   document.getElementById("output").textContent = cmd;
 }
 
-function copyCommand() {
-  const text = document.getElementById("output").textContent;
+function copyCommand(){
+  const output = document.getElementById("output");
+  const text = output ? output.textContent.trim() : "";
   if (!text) return;
+
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(text);
+    return;
+  }
 
   const temp = document.createElement("textarea");
   temp.value = text;
+  temp.style.position = "fixed";
+  temp.style.opacity = "0";
   document.body.appendChild(temp);
   temp.select();
   document.execCommand("copy");
-  document.body.removeChild(temp);
-
-  alert("📋 コマンドをコピーしました！");
+  temp.remove();
 }
 </script>
 
