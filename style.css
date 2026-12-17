@@ -668,3 +668,110 @@ pre.command-output{
     grid-template-columns:1fr;
   }
 }
+
+/* ===== READABLE TEXT NAV / TITLES ===== */
+.top-nav{
+  justify-content:flex-start;
+}
+
+.brand-link{
+  flex:0 0 auto;
+  margin-right:10px !important;
+  padding:4px 12px 4px 4px !important;
+  border-right:1px solid rgba(255,255,255,.12) !important;
+}
+
+.nav-menu{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  min-width:0;
+  overflow-x:auto;
+  scrollbar-width:none;
+}
+
+.nav-menu::-webkit-scrollbar{display:none}
+
+.top-nav .nav-label{
+  flex:0 0 auto;
+  min-height:38px;
+  padding:9px 13px;
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:9px;
+  color:#f4f7f5;
+  background:#111914;
+  font-size:13px;
+  font-weight:700;
+  letter-spacing:.01em;
+  white-space:nowrap;
+}
+
+.top-nav .nav-label:hover{
+  color:#fff;
+  background:#18231b;
+  border-color:rgba(105,194,79,.38);
+}
+
+.top-nav .nav-label.active{
+  color:#071006;
+  background:linear-gradient(180deg,var(--mc-green-2),var(--mc-green));
+  border-color:rgba(139,221,109,.75);
+  box-shadow:
+    0 5px 14px rgba(105,194,79,.16),
+    -3px 0 12px rgba(37,244,238,.035),
+    3px 0 12px rgba(254,44,85,.035);
+}
+
+.page-title-wrap{
+  position:relative;
+  z-index:1;
+  margin:0 0 24px;
+  text-align:center;
+}
+
+.page-kicker{
+  display:inline-block;
+  margin-bottom:7px;
+  color:#91a69a;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:.16em;
+}
+
+.page-title{
+  margin:0;
+  color:#f7faf8;
+  font-size:clamp(25px,5vw,38px);
+  line-height:1.3;
+  letter-spacing:.02em;
+  text-shadow:0 4px 18px rgba(0,0,0,.28);
+}
+
+.page-title::after{
+  content:"";
+  display:block;
+  width:78px;
+  height:3px;
+  margin:12px auto 0;
+  border-radius:999px;
+  background:linear-gradient(90deg,var(--tiktok-cyan),var(--mc-green),var(--tiktok-pink));
+}
+
+@media(max-width:640px){
+  .brand-link{
+    margin-right:4px !important;
+    padding-right:8px !important;
+  }
+
+  .left-logo{height:32px}
+
+  .top-nav .nav-label{
+    min-height:34px;
+    padding:7px 10px;
+    font-size:11px;
+  }
+
+  .page-title-wrap{
+    margin-bottom:19px;
+  }
+}
