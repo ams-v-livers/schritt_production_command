@@ -7,49 +7,7 @@
 
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
 
-<style>
-  body { margin: 0; font-family: 'Noto Sans JP', sans-serif; }
-
-  .top-nav {
-    display: flex; align-items: center; gap: 30px;
-    padding: 10px 20px 30px 20px;
-  }
-
-  .left-logo { height: 50px; }
-  .menu-icon { height: 150px; }
-
-  .container { max-width: 600px; margin: 40px auto; text-align: center; }
-
-  .card {
-    background: #fff; padding: 30px 20px;
-    border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.15);
-    text-align: left;
-  }
-
-  .title-wrap { display: flex; justify-content: center; margin-bottom: 1px; }
-  .title-logo-big { height: 180px; display: block; }
-
-  select, input[type=number] {
-    width: 100%; margin: 10px 0; padding: 8px; font-size: 15px;
-  }
-
-  button.button {
-    width: 100%; padding: 10px; margin-top: 8px; font-size: 16px;
-    border-radius: 6px; border: none; background-color: #2196F3;
-    color: #fff; cursor: pointer;
-  }
-
-  .copy-btn {
-    background: #4CAF50; color: #fff; padding: 8px 14px;
-    border: none; margin-top: 8px; border-radius: 6px; cursor: pointer;
-  }
-
-  pre.command-output {
-    background: #f3f3f3; padding: 10px; border-radius: 6px;
-    white-space: pre-wrap; word-break: break-word; overflow-x: auto;
-    margin-top: 10px;
-  }
-</style>
+<link rel="stylesheet" href="../style.css">
 </head>
 
 <body>
@@ -63,6 +21,7 @@
   <a href="../items/"><img src="../images/item textlogo.png" class="menu-icon"></a>
   <a href="../enemy/"><img src="../images/enemy textlogo.png" class="menu-icon"></a>
   <a href="../friendly/"><img src="../images/friendly textlogo.png" class="menu-icon"></a>
+  <a href="../guide/" class="nav-text">ギフト妨害ガイド</a>
 </div>
 
 <div class="container">
@@ -196,6 +155,7 @@
   <div id="amountBox" style="display:none;">
     <label>個数：</label>
     <input type="number" id="amount" min="1" max="64" value="1">
+    <small id="stackHint" class="field-hint">最大64個（1スタック）</small>
   </div>
 
   <button class="button" onclick="generateItem()">コマンドを生成</button>
@@ -207,6 +167,19 @@
 </div>
 
 <script>
+const stackLimits = {
+  ender_pearl: 16,
+  snowball: 16,
+  bucket: 16,
+  milk_bucket: 1,
+  water_bucket: 1,
+  lava_bucket: 1
+};
+
+function getStackLimit(item){
+  return stackLimits[item] || 64;
+}
+
 function toggleAmount() {
   const item = document.getElementById("itemSelect").value;
 
@@ -229,15 +202,13 @@ function toggleAmount() {
     "firework_rocket_1","firework_rocket_2","firework_rocket_3"
   ];
 
-  if (item === "ender_pearl") {
+  if (item === "ender_pearl" || amountItems.includes(item)) {
+    const maxVal = getStackLimit(item);
     amountBox.style.display = "block";
-    amount.max = 16;
-    return;
-  }
-
-  if (amountItems.includes(item)) {
-    amountBox.style.display = "block";
-    amount.max = 64;
+    amount.max = maxVal;
+    amount.value = Math.min(Math.max(parseInt(amount.value || 1), 1), maxVal);
+    const hint = document.getElementById("stackHint");
+    if (hint) hint.textContent = `最大${maxVal}個（1スタック）`;
     return;
   }
 
@@ -247,7 +218,7 @@ function toggleAmount() {
 function generateItem() {
   const item = document.getElementById("itemSelect").value;
 
-  let maxVal = (item === "ender_pearl") ? 16 : 64;
+  let maxVal = getStackLimit(item);
   const num = Math.min(Math.max(parseInt(amount.value||1),1),maxVal);
 
   if (!item) {
@@ -380,5 +351,6 @@ function copyCommand(){
 }
 </script>
 
+<script src="../common.js"></script>
 </body>
 </html>
