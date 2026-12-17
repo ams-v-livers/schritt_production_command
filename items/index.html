@@ -133,6 +133,29 @@
 <option value="map">地図</option>
 <option value="clock">時計</option>
 
+<!-- 妨害向け -->
+<option disabled>―― 妨害向け ――</option>
+<option value="ice_ball">氷玉（26.4+）</option>
+<option value="powder_snow_bucket">粉雪入りバケツ</option>
+<option value="pufferfish_bucket">フグ入りバケツ</option>
+<option value="fire_charge">ファイヤーチャージ</option>
+<option value="tnt_minecart">TNT付きトロッコ</option>
+<option value="chorus_fruit">コーラスフルーツ</option>
+<option value="poisonous_potato">青くなったジャガイモ</option>
+
+<!-- レア / 入手困難 -->
+<option disabled>―― レア / 入手困難 ――</option>
+<option value="nether_star">ネザースター</option>
+<option value="totem_of_undying">不死のトーテム</option>
+<option value="echo_shard">残響の欠片</option>
+<option value="recovery_compass">リカバリーコンパス</option>
+<option value="heart_of_the_sea">海洋の心</option>
+<option value="nautilus_shell">オウムガイの殻</option>
+<option value="shulker_shell">シュルカーの殻</option>
+<option value="dragon_breath">ドラゴンブレス</option>
+<option value="netherite_upgrade_smithing_template">ネザライト強化用鍛冶型</option>
+<option value="goat_horn">ヤギの角笛</option>
+
 <!-- 特殊 / その他 -->
 <option disabled>―― 特殊 / その他 ――</option>
 <option value="ender_chest">エンダーチェスト</option>
@@ -168,6 +191,12 @@
 
 <script>
 const stackLimits = {
+  ice_ball: 16,
+  totem_of_undying: 1,
+  goat_horn: 1,
+  powder_snow_bucket: 1,
+  pufferfish_bucket: 1,
+  tnt_minecart: 1,
   ender_pearl: 16,
   snowball: 16,
   bucket: 16,
@@ -199,7 +228,11 @@ function toggleAmount() {
 
     "torch","coal","sugar_cane","book",
 
-    "firework_rocket_1","firework_rocket_2","firework_rocket_3"
+    "firework_rocket_1","firework_rocket_2","firework_rocket_3",
+
+    "ice_ball","fire_charge","chorus_fruit","poisonous_potato",
+    "nether_star","echo_shard","recovery_compass","heart_of_the_sea",
+    "nautilus_shell","shulker_shell","dragon_breath","netherite_upgrade_smithing_template"
   ];
 
   if (item === "ender_pearl" || amountItems.includes(item)) {
@@ -288,6 +321,28 @@ function generateItem() {
     case "firework_rocket_1": cmd = `/give @p firework_rocket{Fireworks:{Flight:1}} ${num}`; break;
     case "firework_rocket_2": cmd = `/give @p firework_rocket{Fireworks:{Flight:2}} ${num}`; break;
     case "firework_rocket_3": cmd = `/give @p firework_rocket{Fireworks:{Flight:3}} ${num}`; break;
+
+
+    /* ▼ 妨害向け */
+    case "ice_ball": cmd = `/give @p ice_ball ${num}`; break;
+    case "powder_snow_bucket": cmd = `/give @p powder_snow_bucket`; break;
+    case "pufferfish_bucket": cmd = `/give @p pufferfish_bucket`; break;
+    case "fire_charge": cmd = `/give @p fire_charge ${num}`; break;
+    case "tnt_minecart": cmd = `/give @p tnt_minecart`; break;
+    case "chorus_fruit": cmd = `/give @p chorus_fruit ${num}`; break;
+    case "poisonous_potato": cmd = `/give @p poisonous_potato ${num}`; break;
+
+    /* ▼ レア / 入手困難 */
+    case "nether_star": cmd = `/give @p nether_star ${num}`; break;
+    case "totem_of_undying": cmd = `/give @p totem_of_undying`; break;
+    case "echo_shard": cmd = `/give @p echo_shard ${num}`; break;
+    case "recovery_compass": cmd = `/give @p recovery_compass ${num}`; break;
+    case "heart_of_the_sea": cmd = `/give @p heart_of_the_sea ${num}`; break;
+    case "nautilus_shell": cmd = `/give @p nautilus_shell ${num}`; break;
+    case "shulker_shell": cmd = `/give @p shulker_shell ${num}`; break;
+    case "dragon_breath": cmd = `/give @p dragon_breath ${num}`; break;
+    case "netherite_upgrade_smithing_template": cmd = `/give @p netherite_upgrade_smithing_template ${num}`; break;
+    case "goat_horn": cmd = `/give @p goat_horn`; break;
 
     /* ▼ 数量なしアイテム */
     case "diamond_sword": cmd = `/give @p diamond_sword`; break;
