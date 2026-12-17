@@ -13,19 +13,25 @@
 <body>
 
 <div class="top-nav">
-  <a href="./"><img src="images/shuripro_logo.png" class="left-logo" alt="TOP"></a>
-
-  <a href="./"><img src="images/TOP textlogo.png" class="menu-icon" alt="TOP"></a>
-  <a href="special/"><img src="images/special textlogo.png" class="menu-icon" alt="特殊コマンド"></a>
-  <a href="items/"><img src="images/item textlogo.png" class="menu-icon" alt="アイテムコマンド"></a>
-  <a href="enemy/"><img src="images/enemy textlogo.png" class="menu-icon" alt="敵対コマンド"></a>
-  <a href="friendly/"><img src="images/friendly textlogo.png" class="menu-icon" alt="友好MOBコマンド"></a>
+  <a class="brand-link" href="./" aria-label="TOP">
+    <img src="images/shuripro_logo.png" class="left-logo" alt="しゅりプロ">
+  </a>
+  <div class="nav-menu">
+    <a href="./" class="nav-label active" aria-current="page">TOP</a>
+    <a href="special/" class="nav-label">特殊</a>
+    <a href="items/" class="nav-label">アイテム</a>
+    <a href="enemy/" class="nav-label">敵対MOB</a>
+    <a href="friendly/" class="nav-label">友好MOB</a>
+  </div>
 </div>
 
 <div class="container">
   <div class="card">
 
-    <img src="images/command list.png" class="title-img" alt="コマンド集タイトル">
+    <div class="page-title-wrap">
+      <span class="page-kicker">MINECRAFT × LIVE</span>
+      <h1 class="page-title">マイクラコマンド集</h1>
+    </div>
 
     <p>使いたいコマンドのページへ移動してください</p>
 
