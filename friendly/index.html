@@ -7,76 +7,7 @@
 
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
 
-<style>
-  body {
-    margin: 0;
-    font-family: 'Noto Sans JP', sans-serif;
-  }
-  .top-nav {
-    display: flex;
-    align-items: center;
-    gap: 30px;
-    padding: 10px 20px 30px 20px;
-  }
-  .left-logo { height: 50px; }
-  .menu-icon { height: 150px; }
-  .container {
-    max-width: 600px;
-    margin: 40px auto;
-    text-align: center;
-  }
-  .card {
-    background: #fff;
-    padding: 30px 20px;
-    border-radius: 12px;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
-    text-align: left;
-  }
-  .title-wrap {
-    display: flex;
-    justify-content: center;
-    margin-bottom: 1px;
-  }
-  .title-logo-big {
-    height: 180px;
-    display: block;
-  }
-  select {
-    width: 100%;
-    padding: 8px;
-    margin: 10px 0;
-    font-size: 15px;
-  }
-  button.button {
-    width: 100%;
-    padding: 10px;
-    margin-top: 8px;
-    font-size: 16px;
-    border-radius: 6px;
-    border: none;
-    background-color: #2196F3;
-    color: #fff;
-    cursor: pointer;
-  }
-  .copy-btn {
-    background: #4CAF50;
-    color: #fff;
-    padding: 8px 14px;
-    border: none;
-    margin-top: 8px;
-    border-radius: 6px;
-    cursor: pointer;
-  }
-  pre.command-output {
-    background: #f3f3f3;
-    padding: 10px;
-    border-radius: 6px;
-    white-space: pre-wrap;
-    word-break: break-word;
-    overflow-x: auto;
-    margin-top: 10px;
-  }
-</style>
+<link rel="stylesheet" href="../style.css">
 </head>
 
 <body>
@@ -90,6 +21,7 @@
   <a href="../items/"><img src="../images/item textlogo.png" class="menu-icon"></a>
   <a href="../enemy/"><img src="../images/enemy textlogo.png" class="menu-icon"></a>
   <a href="../friendly/"><img src="../images/friendly textlogo.png" class="menu-icon"></a>
+  <a href="../guide/" class="nav-text">ギフト妨害ガイド</a>
 </div>
 
 <div class="container">
@@ -157,6 +89,11 @@
     <option value="trader_llama">行商人のラマ</option>
   </select>
 
+  <label>距離設定：</label>
+  <input type="range" id="distance" min="1" max="3" value="2"
+    oninput="distanceLabel.textContent = (this.value==1?'近め(2ブロック)':this.value==2?'普通(4ブロック)':'遠め(6ブロック)')">
+  <div class="range-value"><strong id="distanceLabel">普通(4ブロック)</strong></div>
+
   <button class="button" onclick="generateFriendly()">コマンドを生成</button>
 
   <pre class="command-output" id="output"></pre>
@@ -168,6 +105,8 @@
 <script>
 function generateFriendly() {
   const mob = document.getElementById("mobSelect").value;
+  const distOption = document.getElementById("distance").value;
+  const dist = distOption == 1 ? 2 : distOption == 2 ? 4 : 6;
   let cmd = "";
 
   if (!mob) {
@@ -176,15 +115,15 @@ function generateFriendly() {
   }
 
   if (mob === "tame_wolf") {
-    cmd = `execute as @p at @p run summon wolf ~ ~ ~ {variant:ashen,Owner:"{playername}",CustomName:'{"text":"{nickname}"}',PersistenceRequired:1,CustomNameVisible:1}`;
+    cmd = `execute as @p at @p run summon wolf ~ ~2 ~${dist} {variant:ashen,Owner:"{playername}",CustomName:'{"text":"{nickname}"}',PersistenceRequired:1,CustomNameVisible:1}`;
   } else if (mob === "tame_cat") {
-    cmd = `execute as @p at @p run summon cat ~ ~ ~ {Owner:"{playername}",CustomName:'{"text":"{nickname}"}',PersistenceRequired:1,CustomNameVisible:1}`;
+    cmd = `execute as @p at @p run summon cat ~ ~2 ~${dist} {Owner:"{playername}",CustomName:'{"text":"{nickname}"}',PersistenceRequired:1,CustomNameVisible:1}`;
   } else if (mob === "iron_golem") {
-    cmd = `execute at @p run summon iron_golem ~ ~2 ~4 {CustomName:'{"text":"{nickname}"}',PersistenceRequired:1,CustomNameVisible:1}`;
+    cmd = `execute at @p run summon iron_golem ~ ~2 ~${dist} {CustomName:'{"text":"{nickname}"}',PersistenceRequired:1,CustomNameVisible:1}`;
   } else if (mob === "baby_polar_bear") {
-    cmd = `execute at @p run summon polar_bear ~ ~2 ~4 {Age:-24000,CustomName:'{"text":"{nickname}"}',PersistenceRequired:1,CustomNameVisible:1}`;
+    cmd = `execute at @p run summon polar_bear ~ ~2 ~${dist} {Age:-24000,CustomName:'{"text":"{nickname}"}',PersistenceRequired:1,CustomNameVisible:1}`;
   } else {
-    cmd = `execute at @p run summon ${mob} ~ ~2 ~4 {CustomName:'{"text":"{nickname}"}',PersistenceRequired:1,CustomNameVisible:1}`;
+    cmd = `execute at @p run summon ${mob} ~ ~2 ~${dist} {CustomName:'{"text":"{nickname}"}',PersistenceRequired:1,CustomNameVisible:1}`;
   }
 
   document.getElementById("output").textContent = cmd;
@@ -205,5 +144,6 @@ function copyCommand() {
 }
 </script>
 
+<script src="../common.js"></script>
 </body>
 </html>
