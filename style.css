@@ -506,3 +506,30 @@ pre.command-output{
 body, button, input, select, textarea {font-family:'Pixelify Sans','DotGothic16',sans-serif;}
 .page-title,.page-kicker,.nav-label,label,.button,.copy-btn,.ste-btn,.toast {font-family:'Pixelify Sans','DotGothic16',sans-serif;}
 pre.command-output {font-family:Consolas,'Courier New',monospace;}
+
+/* Approved V8 */
+html{background:#57e5f2}
+body{background:#57e5f2 url('images/v8/back.webp') center bottom/cover no-repeat fixed!important;color:#243b2d;isolation:isolate}
+body.home-page{background-image:url('images/v8/top.gif')!important}
+body::before,.card::before,.card::after,.page-title::after,.page-kicker{display:none}
+.top-nav{position:relative;max-width:1400px;margin:auto;min-height:0;justify-content:center;flex-wrap:wrap;gap:12px;padding:12px 16px;background:none;border:0;box-shadow:none;backdrop-filter:none}
+.brand-link{position:static;background:none;border:0;padding:0}
+.left-logo{height:76px;max-width:150px}
+.nav-menu{gap:8px;justify-content:center;flex-wrap:wrap;overflow:visible}
+.top-nav .nav-label,.top-nav .nav-label:hover,.top-nav .nav-label.active{padding:0;min-height:0;background:none;border:0;box-shadow:none;border-radius:0}
+.nav-label img{display:block;width:clamp(100px,12vw,200px);height:auto}
+.nav-label:hover{transform:translateY(-2px)}
+.nav-label.active{filter:drop-shadow(0 3px 0 #245d38)}
+.container{width:calc(100% - 48px);max-width:1060px;margin:22px auto 40px}
+.card{padding:32px 40px;background:rgba(255,255,255,.96);border:2px solid white;border-radius:16px;box-shadow:0 8px 24px #153b4533}
+.page-title-wrap{margin:0 0 16px}.page-title{font-size:36px;line-height:1.4}
+.card>p{font-size:18px;text-align:left;line-height:1.7;margin:12px 0 20px}
+label{font-size:18px;margin:18px 0 8px}
+select,input[type=number]{font-size:18px;padding:14px;border-radius:7px}
+button.button,a.button,.copy-btn{font-size:18px;min-height:56px;padding:14px 16px;margin-top:8px;border-radius:7px}
+button.button,a.button{background:#64ad4e;box-shadow:none}
+pre.command-output{font-size:16px;min-height:80px;background:#24362b;border-radius:7px}
+.home-page .card{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.home-page .card>:not(a.button){grid-column:1/-1}
+.home-page .card>.info-text{text-align:center;font-size:15px}
+@media(max-width:760px){.top-nav{gap:8px;padding:12px 8px}.left-logo{height:52px}.nav-menu{gap:5px}.nav-label img{width:clamp(58px,17vw,110px)}.container{width:calc(100% - 24px);margin:12px auto}.card{padding:20px}.page-title{font-size:27px}.card>p,label,select,input[type=number],button.button,a.button,.copy-btn{font-size:16px}button.button,a.button,.copy-btn{min-height:48px}}
